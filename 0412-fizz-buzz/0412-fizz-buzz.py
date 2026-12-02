@@ -1,16 +1,18 @@
 class Solution:
     def fizzBuzz(self, n: int) -> list[str]:
-        i = 1
-        answer = []
-        while i < n+1:
+        divCheck = {3:'Fizz', 5:'Buzz'}
 
-            if i % 15 == 0:
-                answer.append("FizzBuzz")
-            elif i % 5 == 0:
-                answer.append("Buzz")
-            elif i % 3 == 0:
-                answer.append("Fizz")
-            else:
-                answer.append(str(i))
-            i += 1
-        return answer
+        ans = []
+        
+        for i in range (1, n+1):
+            tmp = []
+            for key in divCheck:
+                if i % key == 0:
+                    tmp.append(divCheck[key])
+
+            if not tmp:
+                tmp.append(str(i))
+
+            ans.append(''.join(tmp))
+
+        return ans       
