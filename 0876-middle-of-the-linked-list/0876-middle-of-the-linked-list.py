@@ -9,17 +9,14 @@ class Solution:
         cnt = 0
         outp = []
         while node:
+            outp.append(node.val)
+            node = node.next
+        
+        node = head
+        cnt = 0
+        while cnt < len(outp)//2:
             node = node.next
             cnt += 1
         
-        start = cnt // 2
-        node = head
-        cnt = 0
-        while node:
-            if cnt == start:
-                return node
-
-            
-            node = node.next
-            cnt += 1
+        return node
         
