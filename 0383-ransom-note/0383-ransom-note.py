@@ -1,18 +1,16 @@
 class Solution:
     def canConstruct(self, ransomNote: str, magazine: str) -> bool:
-        m = magazine
-        r = ransomNote
-        map = {}
-
-        for i in range(len(m)):
-            map[m[i]] = 1 + map.get(m[i], 0)
-
-
-        for i in range(len(r)):
-            if map.get(r[i], 0) > 0:
-                map[r[i]] -= 1
-            else:
+        
+        myMap = {}
+        for i, char in enumerate(magazine):
+            myMap[char] = myMap.get(char, 0) + 1
+        print(myMap)
+        for i, char in enumerate(ransomNote):
+            if char not in myMap:
                 return False
+            elif myMap[char] == 0:
+                return False
+            else: 
+                myMap[char] -= 1
         return True
-
-        # Note: Watch map.get(r[i], 0) cond.
+            
