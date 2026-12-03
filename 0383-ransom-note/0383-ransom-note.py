@@ -1,6 +1,9 @@
 class Solution:
     def canConstruct(self, ransomNote: str, magazine: str) -> bool:
         
+        if len(ransomNote) > len(magazine):
+            return False
+
         myMap = {}
         for i, char in enumerate(magazine):
             myMap[char] = myMap.get(char, 0) + 1
