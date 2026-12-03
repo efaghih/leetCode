@@ -9,8 +9,8 @@ class Solution:
             myMap[char] = myMap.get(char, 0) + 1
         
         for i, char in enumerate(ransomNote):
-            if char not in myMap or myMap[char] == 0:
+            if char not in myMap or myMap[char] <= 0:
                 return False
-            else: 
-                myMap[char] -= 1
+            
+            myMap[char] -= 1
         return True
