@@ -5,15 +5,12 @@ class Solution:
             return False
 
         myMap = {}
-        for i, char in enumerate(magazine):
+        for char in magazine:
             myMap[char] = myMap.get(char, 0) + 1
-        print(myMap)
+        
         for i, char in enumerate(ransomNote):
-            if char not in myMap:
-                return False
-            elif myMap[char] == 0:
+            if char not in myMap or myMap[char] == 0:
                 return False
             else: 
                 myMap[char] -= 1
         return True
-            
