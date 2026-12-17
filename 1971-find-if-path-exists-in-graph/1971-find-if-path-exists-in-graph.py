@@ -1,0 +1,22 @@
+from collections import defaultdict
+class Solution:
+    def validPath(self, n: int, edges: list[list[int]], source: int, destination: int) -> bool:
+        graph = defaultdict(list)
+
+        for u, v in edges:
+            graph[u].append(v)
+            graph[v].append(u)
+        
+        
+        visited = {source}
+        stk = [source]
+
+        while stk:
+            node = stk.pop()
+            if node == destination:
+                return True
+            for nbr in graph[node]:
+                if nbr not in visited:
+                    visited.add(nbr)
+                    stk.append(nbr)                    
+        return False
