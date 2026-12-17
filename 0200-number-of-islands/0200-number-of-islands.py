@@ -1,9 +1,6 @@
 class Solution:
     def numIslands(self, grid: List[List[str]]) -> int:
         
-
-
-
         rows = len(grid)
         cols = len(grid[0])
 
@@ -23,9 +20,7 @@ class Solution:
                         for dr, dc in directions:
                             nr, nc = cr + dr, cc + dc
 
-                            if 0<= nr < rows and 0<= nc < cols and grid[nr][nc] != 'd':
-                            
-                                if grid[nr][nc] == '1':
+                            if 0<= nr < rows and 0<= nc < cols and grid[nr][nc] == '1':
                                     grid[nr][nc] = 'd'
                                     stk.append((nr,nc))
 
