@@ -2,16 +2,11 @@ class Solution:
     def numIslands(self, grid: List[List[str]]) -> int:
         
 
-        if len(grid) == 1 and len(grid[0]) == 1:
-            if grid[0][0] == '1':
-                return 1
-            else:
-                return 0
+
 
         rows = len(grid)
         cols = len(grid[0])
 
-        visited = set()
         directions = [(0,1), (0,-1), (1,0), (-1,0)]
         stk = []
         cnt = 0
