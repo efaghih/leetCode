@@ -4,20 +4,13 @@ class Solution:
         if finalSum % 2 != 0:
             return []
 
-        i = 4
-        evens = [2]
-        pos = 0
-        curr_sum = 2
-        while curr_sum < finalSum :
-            
-            if curr_sum + i > finalSum:
-                evens.pop()
-                curr_sum -= i-2
-            
+        i = 2
+        evens = []
+        
+        while finalSum >= i:
             evens.append(i)
-            curr_sum += i
-                
-
+            finalSum -= i
             i += 2
         
+        evens[-1] += finalSum
         return evens
