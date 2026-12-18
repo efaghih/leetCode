@@ -4,7 +4,7 @@ class Solution:
         ex5 = 0      #exchange
         ex10 = 0      #exchange
         for b in bills:
-            print(ex5,ex10)
+            
             if b == 20:
                 if (ex10 - 10 >= 0) and (ex5 - 5 >= 0):
                     ex10 -= 10
