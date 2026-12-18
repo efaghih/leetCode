@@ -1,30 +1,31 @@
 class Solution:
     def lemonadeChange(self, bills: List[int]) -> bool:
-        fives = []
-        tens = []
-
+        
+        ex5 = 0      #exchange
+        ex10 = 0      #exchange
         for b in bills:
-            if b == 5:
-                fives.append(b)
-            elif b == 10:
-                tens.append(b)
-
-
+            print(ex5,ex10)
             if b == 20:
-                if (len(tens) < 1 and len(fives) < 3) or (len(tens)>=1 and len(fives) < 1):
-                    return False
+                if (ex10 - 10 >= 0) and (ex5 - 5 >= 0):
+                    ex10 -= 10
+                    ex5 -= 5
+                elif ex5 - 15 >= 0:
+                    ex5 -= 15
                 else:
-                    if len(tens) >= 1 and len(fives) >= 1:
-                        tens.pop()
-                        fives.pop()
-                    else: 
-                        fives.pop()
-                        fives.pop()
-                        fives.pop()
+                    return False
+            
             if b == 10:
-                if len(fives) < 1:
-                    return False
+                if (ex5-5) >= 0:
+                    ex5 -= 5
+                    ex10 += 10
                 else:
-                    fives.pop()
+                    return False
+            
+            if b == 5:
+                ex5 += 5
+
+
+        return True
+
             
         return True
