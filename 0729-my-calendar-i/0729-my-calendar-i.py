@@ -8,13 +8,12 @@ class MyCalendar:
             self.calendar.append([startTime, endTime])
             return True
         else:
-            self.calendar.sort()
             for i in range(len(self.calendar)):
                 s, e = self.calendar[i]
 
                 if startTime < e and endTime > s:
                     return False
-                    
+
             self.calendar.append([startTime, endTime]) 
             return True
 
