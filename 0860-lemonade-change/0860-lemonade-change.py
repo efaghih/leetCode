@@ -9,14 +9,14 @@ class Solution:
             if b == 5:
                 fives += 5
 
-            if b == 10:
+            elif b == 10:
                 if fives == 0:
                     return False
             
                 fives -= 5
                 tens += 10
 
-            if b == 20:
+            else :
                 if tens >= 10 and fives >= 5:
                     tens -= 10
                     fives -= 5
