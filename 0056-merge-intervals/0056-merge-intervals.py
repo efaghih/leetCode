@@ -2,17 +2,18 @@ class Solution:
     def merge(self, intervals: List[List[int]]) -> List[List[int]]:
         
         intervals.sort()
-        mrg = [intervals[0]]
-        pos = 0
-        for i in range (1, len(intervals)):
-            if intervals[i] != None:
-                if mrg[pos][1] >= intervals[i][1]: 
-                    continue
-                
-                elif intervals[i][0] <= mrg[pos][1] and intervals[i][1] > mrg[pos][1]:
-                    mrg[pos][1] = intervals[i][1]
-                    continue
-                else:
-                    mrg.append(intervals[i])
-                    pos+= 1
+        mrg = [intervals[0].copy()]
+
+        for i in range(1, len(intervals)): 
+            s , e = intervals[i][0], intervals[i][1] # start, end
+
+            if mrg[-1][1] >= s:
+                mrg[-1][1] = max(mrg[-1][1] , e)
+
+            else:
+                mrg.append([s,e])
+
         return mrg
+
+
+        
