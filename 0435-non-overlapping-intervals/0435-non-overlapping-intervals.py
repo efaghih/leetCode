@@ -7,8 +7,8 @@ class Solution:
         last_end = intervals[0][1]
         removals = 0
 
-        for s,e in intervals[1:]:  #start, end
-            
+        for i in range(1, len(intervals)):  #start, end
+            s,e = intervals[i]
             if s < last_end:
                 removals += 1
             else:
@@ -16,4 +16,3 @@ class Solution:
         
         return removals
 
-        return cnt
