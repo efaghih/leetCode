@@ -8,21 +8,21 @@ class Solution:
 
         for b in bills:
             if b == 5:
-                fives += 5
+                fives += 1
 
             elif b == 10:
                 if fives == 0:
                     return False
             
-                fives -= 5
-                tens += 10
+                fives -= 1
+                tens += 1
 
             else :
-                if tens >= 10 and fives >= 5:
-                    tens -= 10
-                    fives -= 5
-                elif tens == 0 and fives >= 15:
-                    fives -= 15
+                if tens >= 1 and fives >= 1:
+                    tens -= 1
+                    fives -= 1
+                elif tens == 0 and fives >= 3:
+                    fives -= 3
                 
                 else: return False
             
