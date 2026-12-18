@@ -1,6 +1,7 @@
 class Solution:
     def lemonadeChange(self, bills: List[int]) -> bool:
         #cleaner version of the commented approach below:
+        #if/elif/else pattern is important!
 
         fives = 0
         tens = 0
