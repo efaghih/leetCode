@@ -1,3 +1,4 @@
+
 from collections import defaultdict, deque
 
 class Solution:
@@ -23,7 +24,7 @@ class Solution:
             node = q.popleft()
             order.append(node)
 
-            for nxt in graph[node]:       # courses that need `node`
+            for nxt in graph[node]:       # courses that need node
                 indeg[nxt] -= 1           # one prerequisite is finished
                 if indeg[nxt] == 0:       # no prerequisites left
                     q.append(nxt)         # now we can take it
