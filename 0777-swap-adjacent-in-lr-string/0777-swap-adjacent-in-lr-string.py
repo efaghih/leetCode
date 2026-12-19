@@ -6,7 +6,7 @@ class Solution:
         n = len(start)
         i = j = 0
 
-        while i < n and j < n:
+        while i < n or j < n:
 
             while i < n and start[i] == "X":
                 i += 1
