@@ -23,12 +23,11 @@ class Solution:
 
         
         n = len(isConnected[0])
+        cnt = n
         for u in range(n):
             for v in range(u + 1, n):  # upper triangle only
-                if isConnected[u][v] != 0:
-                    union(u,v)
-        cnt = 0
-        for i in range(n):
-            if parent[i] == i:
-                cnt += 1
+                if isConnected[u][v] == 1:
+                    if union(u,v): #if a merge happened
+                        cnt -= 1
+        
         return cnt
