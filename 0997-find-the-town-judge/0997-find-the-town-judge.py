@@ -1,20 +1,15 @@
 class Solution:
     def findJudge(self, n: int, trust: list[list[int]]) -> int:
-        
-        cnt = 0
-        trusted = {}
-        trustedin = set()
-        
+        if n == 1 and not trust:
+            return 1
+
+        score = {}
         for a, b in trust:
-            trusted[b] = trusted.get(b, 0) + 1
-            trustedin.add(a)
+            score[a] = score.get(a, 0) - 1
+            score[b] = score.get(b, 0) + 1
 
-        for i in range(1,n+1):
-            if i in trustedin:
-                continue
-            
-            if trusted.get(i, 0) == n - 1:
-                return i
-        
+        for person, s in score.items():
+            if s == n - 1:
+                return person
+
         return -1
-
