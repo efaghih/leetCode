@@ -8,7 +8,7 @@ class Solution:
         for a, b in trust:
             trusted[b] = trusted.get(b, 0) + 1
             trustedin.add(a)
-        print(trusted)
+
         for i in range(1,n+1):
             if i in trustedin:
                 continue
