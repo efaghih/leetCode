@@ -25,17 +25,11 @@ class Solution:
         #     else:
         #         l += 1
                     
-        l = 0
-        r = 1
-        while r<len(nums) and l < len(nums):
-            if nums[l] != 0:
-                l += 1
-                r += 1
-                continue
-            if nums[r] == 0:
-                r += 1
-                continue
+        write = 0
+        for read in range(len(nums)):
+            if nums[read] != 0:
+                if write != read:
+                    nums[write], nums[read] = nums[read], nums[write]
+                write += 1
+
             
-            nums[l] , nums[r] = nums[r] , nums[l]
-            l += 1
-            r += 1
