@@ -7,11 +7,8 @@ class Solution:
             op_grid_zr.append(grid[0][c] ^1)     
 
         for r in range(rows):
-            if grid[0] == grid[r]:
-                continue
-            if op_grid_zr == grid[r]:
-                continue
-            return False
+            if grid[0] != grid[r] and op_grid_zr != grid[r]:
+                return False
         return True
             
         
